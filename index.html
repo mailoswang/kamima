@@ -64,7 +64,6 @@ body{transition:background-color .3s,color .3s}
 
 /* 主視覺 */
 .hero{position:relative;padding:64px 0 24px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
 @media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:44px}}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:900;letter-spacing:.24em;color:var(--acc)}
@@ -79,20 +78,23 @@ h1 em{font-style:normal;color:var(--acc)}
 .btn.ghost{background:var(--panel);border-color:var(--line)}
 .btn:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 .soon{margin-top:14px;font-size:.85rem;color:var(--sub)}
-.vert{position:absolute;right:max(20px,env(safe-area-inset-right));top:90px;writing-mode:vertical-rl;font-weight:900;font-size:1.05rem;letter-spacing:.6em;color:var(--sub);opacity:.6}
-@media (max-width:880px){.vert{display:none}}
 /* 範例圖的陰影延伸到圖片邊緣：四邊淡出，避免看到方形的邊 */
 .phones img,.shot img,.gallery img{
   -webkit-mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);
   -webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);
   mask-composite:intersect}
+/* 背景浮水印：空心直排 KAMIMA */
+.wm{position:absolute;right:max(8px,env(safe-area-inset-right));top:24px;writing-mode:vertical-rl;font-size:clamp(110px,13vw,190px);line-height:1;font-weight:900;letter-spacing:.04em;
+  color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 11%,transparent);pointer-events:none;user-select:none}
+/* 手機：首頁正放在前，左後方疊兩支縮小、旋轉的截圖 */
 .phones{position:relative;height:640px}
 .phones picture{position:absolute;display:block}
-.phones .p1{width:400px;left:50%;top:0;transform:translateX(-30%) rotate(3deg);z-index:2}
-.phones .p2{width:340px;left:50%;top:60px;transform:translateX(-96%) rotate(-6deg);opacity:.95}
-@media (max-width:880px){.phones{height:560px}.phones .p1{width:350px}.phones .p2{width:300px}}
-@media (max-width:420px){.phones{height:470px}.phones .p1{width:290px}.phones .p2{width:250px;top:40px}}
+.phones .p1{width:380px;left:50%;top:10px;transform:translateX(-18%);z-index:3}
+.phones .p2{width:280px;left:50%;top:120px;transform:translateX(-82%) rotate(-7deg);z-index:2}
+.phones .p3{width:250px;left:50%;top:200px;transform:translateX(-128%) rotate(-14deg);z-index:1}
+@media (max-width:880px){.phones{height:560px}.phones .p1{width:330px}.phones .p2{width:245px;top:100px}.phones .p3{width:215px;top:170px}.wm{font-size:120px}}
+@media (max-width:420px){.phones{height:450px}.phones .p1{width:250px;transform:translateX(-8%)}.phones .p2{width:185px;top:80px;transform:translateX(-74%) rotate(-7deg)}.phones .p3{width:160px;top:140px;transform:translateX(-104%) rotate(-14deg)}.wm{font-size:96px;top:8px}}
 
 /* 區塊 */
 section{padding:84px 0}
@@ -301,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
 </nav>
 
 <header class="hero" id="top">
-  <div class="vert">每一本書都有自己的歸處</div>
+  <div class="wm" aria-hidden="true">KAMIMA</div>
   <div class="wrap">
     <div>
       <span class="kicker rise">專為實體書讀者設計</span>
@@ -314,6 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
       <p class="soon rise d3">iOS 版即將推出・支援 iOS 26 以上</p>
     </div>
     <div class="phones" aria-hidden="true">
+      <picture class="p3"><source data-light media="(prefers-color-scheme: light)" srcset="img/hero-l6.png"><img src="img/hero-d4.png" alt=""></picture>
       <picture class="p2"><source data-light media="(prefers-color-scheme: light)" srcset="img/hero-l3.png"><img src="img/hero-d2.png" alt=""></picture>
       <picture class="p1"><source data-light media="(prefers-color-scheme: light)" srcset="img/hero-l1.png"><img src="img/hero-d6.png" alt=""></picture>
     </div>
