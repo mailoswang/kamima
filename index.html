@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&text=KAMI&display=swap">
 <style>
 /* 版面：深色（墨與朱）為主、淺色（和紙）跟著系統；截圖依主題換成深色或淺色那一套 */
 :root{
@@ -85,15 +86,16 @@ h1 em{font-style:normal;color:var(--acc)}
   mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);
   mask-composite:intersect}
 /* 背景浮水印：空心直排 KAMIMA */
-.wm{position:absolute;right:max(8px,env(safe-area-inset-right));top:24px;writing-mode:vertical-rl;font-size:200px;line-height:1;font-weight:900;letter-spacing:.02em;transform-origin:top left;white-space:nowrap;
+.wm{position:absolute;right:max(8px,env(safe-area-inset-right));top:24px;writing-mode:vertical-rl;font-family:"Archivo Black","Arial Black",sans-serif;font-size:200px;line-height:1;font-weight:400;letter-spacing:.02em;transform-origin:top left;white-space:nowrap;
   color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 11%,transparent);pointer-events:none;user-select:none}
 /* 手機：首頁正放在前，左後方疊兩支縮小、旋轉的截圖 */
+.hero .wrap{max-width:1360px}
 .phones{position:relative;height:640px}
 .phones picture{position:absolute;display:block}
-.phones .p1{width:380px;left:50%;top:10px;transform:translateX(-18%);z-index:3}
-.phones .p2{width:280px;left:50%;top:120px;transform:translateX(-82%) rotate(-7deg);z-index:2}
-.phones .p3{width:250px;left:50%;top:200px;transform:translateX(-128%) rotate(-14deg);z-index:1}
-@media (max-width:880px){.phones{height:560px}.phones .p1{width:330px}.phones .p2{width:245px;top:100px}.phones .p3{width:215px;top:170px}}
+.phones .p1{width:380px;left:50%;top:10px;transform:translateX(-40%);z-index:3}
+.phones .p2{width:280px;left:50%;top:120px;transform:translateX(-112%) rotate(-7deg);z-index:2}
+.phones .p3{width:250px;left:50%;top:200px;transform:translateX(-162%) rotate(-14deg);z-index:1}
+@media (max-width:880px){.phones{height:560px}.phones .p1{width:330px;transform:translateX(-18%)}.phones .p2{width:245px;top:100px;transform:translateX(-82%) rotate(-7deg)}.phones .p3{width:215px;top:170px;transform:translateX(-128%) rotate(-14deg)}}
 @media (max-width:420px){.phones{height:450px}.phones .p1{width:250px;transform:translateX(-8%)}.phones .p2{width:185px;top:80px;transform:translateX(-74%) rotate(-7deg)}.phones .p3{width:160px;top:140px;transform:translateX(-104%) rotate(-14deg)}}
 
 /* 區塊 */
@@ -611,9 +613,11 @@ function placeWm() {
   if (!wm || !front) return;
   const hr = hero.getBoundingClientRect(), pr = front.getBoundingClientRect(), ph = phones.getBoundingClientRect();
   const body = pr.right - pr.width * 0.13;            // 截圖左右有透明邊，取手機機身的右緣
+  const wr = hero.querySelector(".wrap").getBoundingClientRect();
+  const edge = Math.min(wr.right - 20, hr.right - 8) - hr.left;   // 內容區右緣
   let left = body - hr.left - Math.min(70, pr.width * 0.2);
-  let fs = Math.min(280, hr.width - left - 8);
-  if (fs < 100) { fs = 100; left = hr.width - fs - 8; }
+  let fs = Math.min(280, edge - left);
+  if (fs < 100) { fs = 100; left = edge - fs; }
   wm.style.right = "auto"; wm.style.left = left + "px"; wm.style.fontSize = fs + "px";
   wm.style.top = (ph.top - hr.top) + "px";
   wm.style.transform = "none";
