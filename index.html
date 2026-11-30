@@ -85,11 +85,10 @@ h1 em{font-style:normal;color:var(--acc)}
   -webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);
   mask-composite:intersect}
-/* 背景浮水印：空心直排 KAMIMA */
-.wm{position:absolute;right:max(8px,env(safe-area-inset-right));top:24px;writing-mode:vertical-rl;font-family:"Archivo Black","Arial Black",sans-serif;font-size:200px;line-height:1;font-weight:400;letter-spacing:.02em;transform-origin:top left;white-space:nowrap;
-  color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 11%,transparent);pointer-events:none;user-select:none}
+/* 背景浮水印：空心直排 KAMIMA（canvas 畫，依字母實際外框對齊） */
+.wm{position:absolute;pointer-events:none}
 /* 手機：首頁正放在前，左後方疊兩支縮小、旋轉的截圖 */
-.hero .wrap{max-width:1360px}
+.hero .wrap,nav .wrap{max-width:1360px}
 .phones{position:relative;height:640px}
 .phones picture{position:absolute;display:block}
 .phones .p1{width:380px;left:50%;top:10px;transform:translateX(-66%);z-index:3}
@@ -305,7 +304,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
 </nav>
 
 <header class="hero" id="top">
-  <div class="wm" aria-hidden="true">KAMIMA</div>
+  <canvas class="wm" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="kicker rise">專為實體書讀者設計</span>
@@ -607,26 +606,51 @@ document.getElementById("meta").innerHTML = [
 new ResizeObserver(scale).observe(stage);
 render();
 
-// 浮水印 KAMIMA：放在前面那支手機右邊、被手機蓋住一小段；字壓扁到剛好是手機區塊的高度，整個字都看得到
+// 浮水印 KAMIMA：用 canvas 畫空心字，依字母實際外框計算位置。
+// 右緣離畫面右邊的距離＝標題離畫面左邊的距離（整組左右置中）；左邊被前面那支手機蓋住一小段；字的長度剛好是手機區塊的高度
 const wm = document.querySelector(".wm"), hero = document.querySelector(".hero"), phones = document.querySelector(".phones"), front = document.querySelector(".phones .p1");
+const WM_FONT = '"Archivo Black","Arial Black",sans-serif';
+function inkColor() {
+  const h = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", "");
+  const n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16);
+  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},.12)`;
+}
 function placeWm() {
-  if (!wm || !front) return;
+  if (!wm || !front || !wm.getContext) return;
+  const cw = document.documentElement.clientWidth;
   const hr = hero.getBoundingClientRect(), pr = front.getBoundingClientRect(), ph = phones.getBoundingClientRect();
-  const body = pr.right - pr.width * 0.13;            // 截圖左右有透明邊，取手機機身的右緣
-  const wr = hero.querySelector(".wrap").getBoundingClientRect();
-  const edge = Math.min(wr.right - 20, hr.right - 8) - hr.left;   // 內容區右緣
-  let left = body - hr.left - Math.min(70, pr.width * 0.2);
-  let fs = Math.min(280, edge - left);
-  if (fs < 100) { fs = 100; left = edge - fs; }
-  wm.style.right = "auto"; wm.style.left = left + "px"; wm.style.fontSize = fs + "px";
-  wm.style.top = (ph.top - hr.top) + "px";
-  wm.style.transform = "none";
-  const k = ph.height / wm.offsetHeight;
-  wm.style.transform = `scaleY(${k})`;
+  const tl = hero.querySelector("h1").getBoundingClientRect().left;
+  const right = cw - tl;                                   // 和標題左邊對稱
+  let left, W;
+  if (cw <= 880) { W = Math.min(110, cw * 0.26); left = right - W; }
+  else {
+    const body = pr.right - pr.width * 0.13;               // 截圖左右有透明邊，取手機機身的右緣
+    left = body - Math.min(70, pr.width * 0.2);
+    W = Math.max(110, Math.min(320, right - left));
+    left = right - W;
+  }
+  const H = ph.height, sw = 2, dpr = window.devicePixelRatio || 1;
+  wm.style.left = (left - hr.left) + "px"; wm.style.top = (ph.top - hr.top) + "px";
+  wm.style.width = W + "px"; wm.style.height = H + "px";
+  wm.width = Math.round(W * dpr); wm.height = Math.round(H * dpr);
+  const ctx = wm.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.font = `100px ${WM_FONT}`;
+  let m = ctx.measureText("KAMIMA");
+  const fs = 100 * (W - sw) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+  ctx.font = `${fs}px ${WM_FONT}`;
+  m = ctx.measureText("KAMIMA");
+  const len = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, k = (H - sw) / len;
+  ctx.translate(sw / 2 + m.actualBoundingBoxDescent, 0);   // 基線位置：字的頂端朝右，由上往下讀
+  ctx.rotate(Math.PI / 2);
+  ctx.scale(k, 1);
+  ctx.lineWidth = sw; ctx.lineJoin = "round";
+  ctx.strokeStyle = inkColor();
+  ctx.strokeText("KAMIMA", m.actualBoundingBoxLeft + sw / 2 / k, 0);
 }
 placeWm();
 addEventListener("resize", placeWm);
-document.fonts && document.fonts.ready.then(placeWm);
+if (document.fonts) { document.fonts.load(`100px ${WM_FONT}`).then(placeWm); document.fonts.ready.then(placeWm); }
 
 // 深淺色開關：手動選的記在這台瀏覽器；截圖的 <source> 跟著換
 const root = document.documentElement, btn = document.getElementById("themeBtn");
@@ -641,6 +665,7 @@ function applyTheme() {
   btn.dataset.mode = m;
   btn.setAttribute("aria-label", m === "light" ? "切換為深色" : "切換為淺色");
   document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.content = m === "light" ? "#f3eee4" : "#1b1917");
+  placeWm();
 }
 btn.addEventListener("click", () => {
   const n = mode() === "light" ? "dark" : "light";
