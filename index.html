@@ -229,22 +229,18 @@ section{padding:84px 0}
 /* iPhone Duo：截圖外面用 CSS 畫機身 */
 .duo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
 @media (max-width:880px){.duo-grid{grid-template-columns:1fr}}
-.duo-stage{position:relative;aspect-ratio:1/.92;max-width:640px;width:100%;margin:0 auto}
-.duo{position:absolute;padding:2.2%;border-radius:clamp(22px,4.2vw,40px);background:linear-gradient(145deg,#4a4642,#151312 42%,#2c2926 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 3px #0a0908,0 30px 60px rgba(0,0,0,.42)}
-.duo img{width:100%;border-radius:clamp(15px,3.2vw,31px);display:block}
-.duo::before,.duo::after{content:"";position:absolute;left:-3px;width:3px;border-radius:2px 0 0 2px;background:#2c2926}
-.duo::before{top:18%;height:7%}.duo::after{top:28%;height:11%}
-.duo.d1{width:50%;left:25%;top:0;z-index:3}
-.duo.d2{width:40%;left:0;top:13%;transform:rotate(-6deg);z-index:2}
-.duo.d3{width:40%;right:0;top:13%;transform:rotate(6deg);z-index:1}
+.duo-stage{position:relative;max-width:660px;width:100%;margin:0 auto;aspect-ratio:1100/940}
+.duo-stage img{position:absolute;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.duo-stage .open{width:88%;right:0;top:0}
+.duo-stage .fold{width:40%;left:0;bottom:0}
 .duo-sec ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .duo-sec li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
 .duo-sec li::before{content:"";flex:none;width:7px;height:7px;margin-top:.7em;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
-.duo-row{display:flex;gap:clamp(12px,2vw,18px);justify-content:center;margin-top:44px;flex-wrap:wrap}
-.duo-row figure{margin:0;width:min(230px,40vw);text-align:center}
-.duo-row .duo{position:relative;padding:4%;border-radius:clamp(20px,3vw,30px)}
-.duo-row .duo img{border-radius:clamp(13px,2.2vw,22px)}
+.duo-row{display:flex;gap:clamp(14px,3vw,36px);justify-content:center;align-items:flex-end;margin-top:56px;flex-wrap:wrap}
+.duo-row figure{margin:0;text-align:center}
+.duo-row figure.p{width:min(250px,40vw)}
+.duo-row figure.l{width:min(470px,90vw)}
+.duo-row img{width:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
 .duo-row figcaption{margin-top:12px;font-size:.86rem;color:var(--sub)}
 
 /* 截圖輪播 */
@@ -424,14 +420,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
         </ul>
       </div>
       <div class="duo-stage" aria-hidden="true">
-        <div class="duo d2"><img src="img/duo-series.jpg" alt="" loading="lazy"></div>
-        <div class="duo d3"><img src="img/duo-me.jpg" alt="" loading="lazy"></div>
-        <div class="duo d1"><picture><source data-light media="(prefers-color-scheme: light)" srcset="img/duo-light.jpg"><img src="img/duo-home.jpg" alt="" loading="lazy"></picture></div>
+        <img class="open" src="img/duo-open-home.png" alt="" loading="lazy">
+        <img class="fold" src="img/duo-fold-home.png" alt="" loading="lazy">
       </div>
     </div>
     <div class="duo-row">
-      <figure><div class="duo"><img src="img/duo-book.jpg" alt="iPhone Duo 上的書目頁" loading="lazy"></div><figcaption>書目頁</figcaption></figure>
-      <figure><div class="duo"><img src="img/duo-sticker.jpg" alt="iPhone Duo 上的分享貼紙" loading="lazy"></div><figcaption>分享貼紙</figcaption></figure>
+      <figure class="p"><img src="img/duo-book.png" alt="iPhone Duo 上的書目頁" loading="lazy"><figcaption>書目頁</figcaption></figure>
+      <figure class="p"><img src="img/duo-series.png" alt="iPhone Duo 上的系列頁" loading="lazy"><figcaption>系列頁</figcaption></figure>
+      <figure class="l"><img src="img/duo-open-series.png" alt="iPhone Duo 展開後的系列頁" loading="lazy"><figcaption>展開後的系列頁</figcaption></figure>
     </div>
   </div>
 </section>
