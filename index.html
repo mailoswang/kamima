@@ -94,7 +94,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .phones .p1{width:380px;left:50%;top:10px;transform:translateX(-66%);z-index:3}
 .phones .p2{width:280px;left:50%;top:120px;transform:translateX(-147%) rotate(-7deg);z-index:2}
 .phones .p3{width:250px;left:50%;top:200px;transform:translateX(-202%) rotate(-14deg);z-index:1}
-@media (max-width:880px){.phones{height:560px}.phones .p1{width:330px;transform:translateX(-18%)}.phones .p2{width:245px;top:100px;transform:translateX(-82%) rotate(-7deg)}.phones .p3{width:215px;top:170px;transform:translateX(-128%) rotate(-14deg)}}
+@media (max-width:880px){.phones{height:560px;margin-top:70px}.phones .p1{width:330px;transform:translateX(-18%)}.phones .p2{width:245px;top:100px;transform:translateX(-82%) rotate(-7deg)}.phones .p3{width:215px;top:170px;transform:translateX(-128%) rotate(-14deg)}}
 @media (max-width:420px){.phones{height:450px}.phones .p1{width:250px;transform:translateX(-8%)}.phones .p2{width:185px;top:80px;transform:translateX(-74%) rotate(-7deg)}.phones .p3{width:160px;top:140px;transform:translateX(-104%) rotate(-14deg)}}
 
 /* 區塊 */
@@ -616,33 +616,48 @@ function placeWm() {
   const cw = document.documentElement.clientWidth;
   const hr = hero.getBoundingClientRect(), pr = front.getBoundingClientRect(), ph = phones.getBoundingClientRect();
   const tl = hero.querySelector("h1").getBoundingClientRect().left;
-  const right = cw - tl;                                   // 和標題左邊對稱
-  let left, W;
-  if (cw <= 880) { W = Math.min(110, cw * 0.26); left = right - W; }
-  else {
+  const sw = 2, dpr = window.devicePixelRatio || 1;
+  const vertical = cw > 880;
+  let left, top, W, H;
+  if (vertical) {
+    // 電腦：直排，右緣和標題左邊對稱，左邊被前面那支手機蓋住一小段，長度＝手機區塊的高度
+    const right = cw - tl;
     const body = pr.right - pr.width * 0.13;               // 截圖左右有透明邊，取手機機身的右緣
-    left = body - Math.min(70, pr.width * 0.2);
-    W = Math.max(110, Math.min(320, right - left));
-    left = right - W;
+    W = Math.max(110, Math.min(320, right - (body - Math.min(70, pr.width * 0.2))));
+    left = right - W; H = ph.height; top = ph.top;
+  } else {
+    // 手機、平板：橫排，寬度＝內容寬度，放在手機上方，下緣被手機蓋住一小段
+    W = cw - 2 * tl; H = Math.min(140, W * 0.34);
+    left = tl; top = ph.top - H * 0.6;
   }
-  const H = ph.height, sw = 2, dpr = window.devicePixelRatio || 1;
-  wm.style.left = (left - hr.left) + "px"; wm.style.top = (ph.top - hr.top) + "px";
+  wm.style.left = (left - hr.left) + "px"; wm.style.top = (top - hr.top) + "px";
   wm.style.width = W + "px"; wm.style.height = H + "px";
   wm.width = Math.round(W * dpr); wm.height = Math.round(H * dpr);
   const ctx = wm.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = inkColor(); ctx.lineJoin = "round";
   ctx.font = `100px ${WM_FONT}`;
   let m = ctx.measureText("KAMIMA");
-  const fs = 100 * (W - sw) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
-  ctx.font = `${fs}px ${WM_FONT}`;
-  m = ctx.measureText("KAMIMA");
-  const len = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, k = (H - sw) / len;
-  ctx.translate(sw / 2 + m.actualBoundingBoxDescent, 0);   // 基線位置：字的頂端朝右，由上往下讀
-  ctx.rotate(Math.PI / 2);
-  ctx.scale(k, 1);
-  ctx.lineWidth = sw; ctx.lineJoin = "round";
-  ctx.strokeStyle = inkColor();
-  ctx.strokeText("KAMIMA", m.actualBoundingBoxLeft + sw / 2 / k, 0);
+  if (vertical) {
+    const fs = 100 * (W - sw) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+    ctx.font = `${fs}px ${WM_FONT}`;
+    m = ctx.measureText("KAMIMA");
+    const k = (H - sw) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    ctx.translate(sw / 2 + m.actualBoundingBoxDescent, 0);   // 字的頂端朝右，由上往下讀
+    ctx.rotate(Math.PI / 2);
+    ctx.scale(k, 1);
+    ctx.lineWidth = sw;
+    ctx.strokeText("KAMIMA", m.actualBoundingBoxLeft + sw / 2 / k, 0);
+  } else {
+    const fs = 100 * (W - sw) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    ctx.font = `${fs}px ${WM_FONT}`;
+    m = ctx.measureText("KAMIMA");
+    const k = (H - sw) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);   // 字拉高
+    ctx.translate(sw / 2, sw / 2 + m.actualBoundingBoxAscent * k);
+    ctx.scale(1, k);
+    ctx.lineWidth = sw / Math.sqrt(k);
+    ctx.strokeText("KAMIMA", m.actualBoundingBoxLeft, 0);
+  }
 }
 placeWm();
 addEventListener("resize", placeWm);
