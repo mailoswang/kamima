@@ -212,6 +212,27 @@ section{padding:84px 0}
 .bd-h .rib span{display:block;font-size:13px;color:rgba(255,255,255,.88)}
 .bd-h .v{position:absolute;left:112px;bottom:4px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;color:#d24b35;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 0 0 3px #d24b35}
 
+/* iPhone Duo：截圖外面用 CSS 畫機身 */
+.duo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+@media (max-width:880px){.duo-grid{grid-template-columns:1fr}}
+.duo-stage{position:relative;aspect-ratio:1/.92;max-width:640px;width:100%;margin:0 auto}
+.duo{position:absolute;padding:2.2%;border-radius:clamp(22px,4.2vw,40px);background:linear-gradient(145deg,#4a4642,#151312 42%,#2c2926 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 3px #0a0908,0 30px 60px rgba(0,0,0,.42)}
+.duo img{width:100%;border-radius:clamp(15px,3.2vw,31px);display:block}
+.duo::before,.duo::after{content:"";position:absolute;left:-3px;width:3px;border-radius:2px 0 0 2px;background:#2c2926}
+.duo::before{top:18%;height:7%}.duo::after{top:28%;height:11%}
+.duo.d1{width:50%;left:25%;top:0;z-index:3}
+.duo.d2{width:40%;left:0;top:13%;transform:rotate(-6deg);z-index:2}
+.duo.d3{width:40%;right:0;top:13%;transform:rotate(6deg);z-index:1}
+.duo-sec ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.duo-sec li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+.duo-sec li::before{content:"";flex:none;width:7px;height:7px;margin-top:.7em;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.duo-row{display:flex;gap:clamp(12px,2vw,18px);justify-content:center;margin-top:44px;flex-wrap:wrap}
+.duo-row figure{margin:0;width:min(230px,40vw);text-align:center}
+.duo-row .duo{position:relative;padding:4%;border-radius:clamp(20px,3vw,30px)}
+.duo-row .duo img{border-radius:clamp(13px,2.2vw,22px)}
+.duo-row figcaption{margin-top:12px;font-size:.86rem;color:var(--sub)}
+
 /* 截圖輪播 */
 .gallery{display:flex;gap:10px;overflow-x:auto;padding:30px max(20px,env(safe-area-inset-left)) 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
@@ -260,7 +281,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.svg" alt="">KAMIMA <small>紙間</small></a>
-    <div class="links"><a href="#features">功能</a><a href="#stickers">貼紙</a><a href="#screens">畫面</a><a href="#faq">常見問題</a></div>
+    <div class="links"><a href="#features">功能</a><a href="#stickers">貼紙</a><a href="#duo">iPhone Duo</a><a href="#screens">畫面</a><a href="#faq">常見問題</a></div>
   </div>
 </nav>
 
@@ -366,6 +387,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
           <dl class="dl" id="meta"></dl>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="duo-sec" id="duo">
+  <div class="wrap">
+    <div class="duo-grid">
+      <div class="sec-head">
+        <span class="tag">IPHONE DUO</span>
+        <h2>已為 iPhone Duo<br>做好準備</h2>
+        <p>更大的螢幕，就該放更多書。紙間丨KAMIMA 的版面會跟著螢幕寬度重新排列，在 iPhone Duo 上一樣好看、好用。</p>
+        <ul>
+          <li>分頁列自動移到側邊，畫面完整留給書櫃</li>
+          <li>封面、書名與統計數字依螢幕寬度放大</li>
+          <li>首頁、系列頁、書目頁到分享貼紙都完整支援</li>
+        </ul>
+      </div>
+      <div class="duo-stage" aria-hidden="true">
+        <div class="duo d2"><img src="img/duo-series.jpg" alt="" loading="lazy"></div>
+        <div class="duo d3"><img src="img/duo-me.jpg" alt="" loading="lazy"></div>
+        <div class="duo d1"><picture><source media="(prefers-color-scheme: light)" srcset="img/duo-light.jpg"><img src="img/duo-home.jpg" alt="" loading="lazy"></picture></div>
+      </div>
+    </div>
+    <div class="duo-row">
+      <figure><div class="duo"><img src="img/duo-book.jpg" alt="iPhone Duo 上的書目頁" loading="lazy"></div><figcaption>書目頁</figcaption></figure>
+      <figure><div class="duo"><img src="img/duo-sticker.jpg" alt="iPhone Duo 上的分享貼紙" loading="lazy"></div><figcaption>分享貼紙</figcaption></figure>
     </div>
   </div>
 </section>
