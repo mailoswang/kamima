@@ -580,9 +580,9 @@ function renderNav(){
   {id:"me",label:"我的書櫃",icon:NI.me,fn:()=>go("#/me")}];
  navCur=cur;
  nav=nav||new LiquidTabbar("#dock",{waitForPill:true,
-  onSelect:a=>{navTap=true;a.fn()},
+  onSelect:a=>{if(a.id==="scan"){nav.setActive(navCur);toast("網頁體驗版暫無此功能");return}navTap=true;a.fn()},
   // 再點一次目前的分頁：回到那個分頁的最上層；已經在最上層就捲回頂端
-  onReselect:a=>{const root={home:"#/",scan:"#/add",cfg:"#/settings",me:"#/me"}[a.id];
+  onReselect:a=>{if(a.id==="scan"){toast("網頁體驗版暫無此功能");return}const root={home:"#/",scan:"#/add",cfg:"#/settings",me:"#/me"}[a.id];
    if((location.hash||"#/")===root||(a.id==="home"&&/^#?\/?$/.test(location.hash))){app.scrollTo({top:0,behavior:"smooth"});return}
    navTap=true;a.fn()},
   minimizeOnScroll:false});
@@ -675,8 +675,7 @@ function render(){
  if(h==="/")return shelf();
  if(p[1]==="series")return p[3]==="edit"?seriesEdit(decodeURIComponent(p[2])):series(decodeURIComponent(p[2]));
  if(p[1]==="book"){const b=books.find(x=>x.id===p[2]);return p[3]==="edit"?edit(b,false):view(b)}
- if(p[1]==="edit")return draft?edit(draft,true):go("#/",true);
- if(p[1]==="add")return scan();
+ if(p[1]==="edit"||p[1]==="add")return go("#/",true);   // 體驗版沒有入庫
  if(p[1]==="settings")return settings();
  if(p[1]==="me")return p[2]==="list"?bookList():me();
  shelf();
@@ -727,7 +726,7 @@ function renderGrid(){
 }
 function shelf(){
  setTitle("我的書櫃");
- if(!books.length){app.innerHTML=`<div class="empty glass">${ic("book",44)}書架還是空的<br>點擊下方「掃描入庫」，<br>掃描書背的 ISBN 條碼，開始收藏第一本書。</div>`;return}
+ if(!books.length){app.innerHTML=`<div class="empty glass">${ic("book",44)}書架還是空的<br>到「設定」按「重設範例資料」，<br>就能找回範例書櫃。</div>`;return}
  const pend=books.filter(b=>b.pending||b.refill).length;
  const gs=groups().sort((a,b)=>b.last-a.last);
  const feat=gs.find(x=>x.k===heroK)||gs.find(x=>x.cv.cover)||gs.find(x=>autoCover(x.cv))||gs[0];heroK=feat.k;
@@ -1056,7 +1055,7 @@ function edit(b,isNew){
   if(b.cover||r.cover)toast("已補上資料，請確認後儲存");
   else{await dlg({title:"資料已補上，但找不到封面",msg:"這本書的資料查到了，但沒有找到封面圖。\n\n可以用「更換封面」自己上傳，或稍後再試一次。",cancel:false,ok:"好"})}
  };
- const del=async()=>{if(await dlg({title:"移出收藏？",msg:"「"+(b.title||"這本書")+"」會從書架移除，其他裝置同步後也會一併移除。",ok:"移出",danger:true})){books=books.filter(x=>x.id!==b.id);tombs=tombs.filter(t=>t.id!==b.id);tombs.push({id:b.id,deleted:true,updatedAt:Date.now()});sess=sess.filter(x=>x!==b.id);save();go("#/",true)}};
+ const del=async()=>{if(await dlg({title:"移出收藏？",msg:"「"+(b.title||"這本書")+"」會從書架移除。到設定按「重設範例資料」可以找回來。",ok:"移出",danger:true})){books=books.filter(x=>x.id!==b.id);tombs=tombs.filter(t=>t.id!==b.id);tombs.push({id:b.id,deleted:true,updatedAt:Date.now()});sess=sess.filter(x=>x!==b.id);save();go("#/",true)}};
  const commit=async next=>{
   const _pe=splitEdition(clean(g("title").value));const title=_pe.title;if(_pe.edition&&!g("edition").value.trim())g("edition").value=_pe.edition;if(!title){await dlg({title:"請輸入書名",msg:"書名不能留白。",cancel:false,ok:"好"});return}
   const gs=guessFromTitle(title);
@@ -1254,9 +1253,7 @@ function settings(){
  app.innerHTML=`<div class="pane glass"><h2>外觀</h2><p class="sub">自動會跟隨裝置的深色模式設定。</p>
  <div class="seg2" id="seg" role="radiogroup" aria-label="外觀"><span class="segk" aria-hidden="true"></span>${[["auto","自動"],["light","淺色"],["dark","深色"]].map(([v,l])=>`<button type="button" role="radio" value="${v}" aria-checked="${mode===v}">${l}</button>`).join("")}</div>
  <label class="sw2"><span>顯示導航欄文字</span><span class="swc"><input type="checkbox" role="switch" id="s_lab"${navLabels?" checked":""}><span class="swt" aria-hidden="true"></span><span class="swk" aria-hidden="true"></span></span></label></div>
- <div class="pane glass"><h2>備份與還原</h2><p class="sub">把藏書存成檔案，或從備份檔還原。App 裡可以直接備份到 Google 雲端硬碟。</p>
- <div class="acts"><button class="btn" id="x_out">${ic("download",18)}匯出備份</button><button class="btn" id="x_in">${ic("upload",18)}匯入還原</button></div><input type="file" id="x_f" accept="application/json,.json" hidden></div>
- <div class="pane glass"><h2>網頁體驗版</h2><p class="sub">書櫃裡是範例書。你新增、修改或刪除的內容只存在這個瀏覽器，不會上傳到任何地方。</p>
+ <div class="pane glass"><h2>網頁體驗版</h2><p class="sub">書櫃裡是範例書。你修改或刪除的內容只存在這個瀏覽器，不會上傳到任何地方。掃描入庫、備份等功能請在 App 裡使用。</p>
  <div class="acts"><button class="btn" id="x_reset">${ic("refresh",18)}重設範例資料</button><a class="btn" href="../">${ic("home",18)}回到 KAMIMA 官網</a></div></div>`;
  initSeg($("#seg"),setTheme);
  initSwitch($(".sw2"),on=>{navLabels=on;try{localStorage.setItem("kamima.demo.navlabels",on?"1":"0")}catch(_){}
@@ -1265,27 +1262,6 @@ function settings(){
   const v=await dlg({title:"重設範例資料？",msg:"會清掉你在體驗版裡的修改，回到原本的範例書櫃。",actions:[{label:"重設",v:"ok",cls:"pri"},{label:"取消",v:null}]});
   if(v!=="ok")return;
   books=JSON.parse(JSON.stringify(SAMPLE));tombs=[];heroK=null;sess=[];persist();toast("已重設範例資料");go("#/");
- };
- $("#x_out").onclick=()=>{
-  const blob=new Blob([JSON.stringify({v:1,books,tombs})],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KAMIMA 體驗版備份 "+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
- };
- $("#x_in").onclick=()=>$("#x_f").click();
- $("#x_f").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{
-   const d=JSON.parse(await f.text());if(!Array.isArray(d.books))throw 0;
-   const ids=new Map(books.map(b=>[b.id,b]));let n=0,skip=0;
-   for(const b of d.books){if(!b||!b.id)continue;const o=ids.get(b.id);
-    if(!o&&b.isbn&&books.some(x=>sameIsbn(x.isbn,b.isbn))){skip++;continue}
-    if(!o||(b.updatedAt||b.date||0)>(o.updatedAt||0)){
-     if(o)books=books.filter(x=>x.id!==b.id);
-     tombs=tombs.filter(t=>t.id!==b.id);
-     b.updatedAt??=b.date||Date.now();
-     books.push(b);n++}}
-   save();await dlg({title:"已還原",msg:"加入了 "+n+" 本書"+(skip?"，略過 "+skip+" 本（ISBN 已在書架裡）":"")+"。",cancel:false,ok:"好"});
-  }catch(err){await dlg({title:"無法還原",msg:"這不是有效的備份檔。",cancel:false,ok:"好"})}
-  e.target.value="";
  };
 }
 
