@@ -144,10 +144,10 @@ section{padding:84px 0}
   background:repeating-conic-gradient(var(--chk1) 0 25%,var(--chk2) 0 50%) 0 0/28px 28px;display:grid;place-items:center}
 @media (max-width:560px){.stage{height:440px}}
 .stage .hint{position:absolute;left:16px;bottom:12px;font-size:.78rem;color:var(--sub)}
-.fit{position:absolute;left:50%;top:50%;transform-origin:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.stage img.st{display:block;max-width:calc(100% - 48px);max-height:calc(100% - 72px);object-fit:contain}
 .pop{animation:pop .42s cubic-bezier(.2,.9,.25,1.15)}
 @keyframes pop{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}.fit{transition:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
 .panel h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.18em;color:var(--sub);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -161,98 +161,6 @@ section{padding:84px 0}
 .dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .dl dd.ser{color:var(--acc);font-weight:700}
 .panel + .panel{margin-top:14px}
-
-/* 貼紙本體（尺寸固定，用 .fit 縮放到預覽區） */
-.st{font-family:var(--sans);color:#fff;line-height:1.35}
-.st img.cv{border-radius:8px;box-shadow:0 12px 26px rgba(0,0,0,.4);object-fit:cover}
-.mark{display:inline-block;width:18px;height:18px;color:#d24b35}
-.mark svg{width:100%;height:100%;fill:currentColor}
-.st .kick{font-size:12px;font-weight:900;letter-spacing:.18em;color:#e8735d}
-.st .ti{font-weight:900;letter-spacing:.01em}
-.st .au{font-size:12.5px;color:rgba(255,255,255,.72)}
-.pill{display:inline-block;padding:3px 11px;border-radius:999px;background:#d24b35;color:#fff;font-size:13px;font-weight:900}
-/* 書櫃卡片 */
-.card-v{width:330px;padding:26px 26px 20px;border-radius:26px;background:linear-gradient(165deg,#2e2622,#1b1917 55%,#3b1913);box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:center}
-.card-v img.cv{width:200px;aspect-ratio:1750/2481;margin:0 auto}
-.card-v .kick{margin-top:18px}.card-v .ti{font-size:25px;margin-top:6px}.card-v .au{margin-top:6px}
-.card-v .foot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:11px;font-weight:900;letter-spacing:.3em;color:rgba(255,255,255,.75)}
-.card-h{width:600px;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:24px;background:linear-gradient(100deg,#2e2622,#1b1917 50%,#4a1d15);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.card-h img.cv{width:108px;aspect-ratio:1750/2481;flex:none}
-.card-h .tx{flex:1;min-width:0}.card-h .ti{font-size:25px;margin:4px 0}
-.card-h .mark{width:30px;height:30px;flex:none}
-/* 收據票根 */
-.rc-v{width:310px;padding:30px 24px 28px;background:#f3eee4;color:#2a2521;font-family:var(--mono);transform:rotate(-2deg);filter:drop-shadow(0 16px 26px rgba(0,0,0,.35));
-  --z:radial-gradient(circle at 8px 0,transparent 7px,#000 7.5px) -8px 0/16px 51% repeat-x;
-  -webkit-mask:radial-gradient(circle at 8px 0,transparent 6px,#000 6.5px) top/16px 51% repeat-x,radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) bottom/16px 51% repeat-x;
-  mask:radial-gradient(circle at 8px 0,transparent 6px,#000 6.5px) top/16px 51% repeat-x,radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) bottom/16px 51% repeat-x}
-.rc-v .c{text-align:center}
-.rc-v .mark{width:26px;height:26px;color:#2a2521}
-.rc-v .h{font-size:13px;font-weight:800;letter-spacing:.18em;margin-top:6px}
-.rc-v .d{font-size:11px;color:#7b7166}
-.rc-v hr{border:0;border-top:1.5px dashed #b9ae9e;margin:14px 0}
-.rc-v .row{display:flex;gap:12px;align-items:flex-start;font-family:var(--sans)}
-.rc-v .row img{width:62px;aspect-ratio:1750/2481;object-fit:cover;border-radius:3px;flex:none}
-.rc-v .row b{display:block;font-size:15px;line-height:1.35}
-.rc-v .row span{display:block;font-size:11.5px;color:#7b7166;margin-top:3px}
-.rc-v .ln{display:flex;justify-content:space-between;font-size:12px;margin-top:4px}
-.rc-v .ln.t{font-size:14px;font-weight:800}
-.rc-v svg.bc{width:100%;height:56px;margin-top:14px}
-.rc-v .num{text-align:center;font-size:11px;letter-spacing:.32em;margin-top:2px}
-.rc-v .thx{text-align:center;font-size:10.5px;color:#7b7166;margin-top:10px}
-.tk-h{width:620px;display:flex;align-items:stretch;background:#f3eee4;color:#2a2521;border-radius:16px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35));transform:rotate(-1.5deg);
-  -webkit-mask:radial-gradient(circle at 0 50%,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#000 12.5px) right/51% 100% no-repeat;
-  mask:radial-gradient(circle at 0 50%,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#000 12.5px) right/51% 100% no-repeat}
-.tk-h .main{flex:1;display:flex;gap:16px;align-items:center;padding:18px 18px 18px 30px;min-width:0}
-.tk-h .main img{width:84px;aspect-ratio:1750/2481;object-fit:cover;border-radius:4px;flex:none}
-.tk-h .adm{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.14em;color:#b8372b}
-.tk-h .ti{font-size:22px;font-weight:900;margin:4px 0}
-.tk-h .meta{font-family:var(--mono);font-size:11.5px;color:#7b7166}
-.tk-h .stub{width:132px;flex:none;border-left:2px dashed #b9ae9e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 18px 12px 12px;font-family:var(--mono);font-size:11px;font-weight:800}
-.tk-h .stub .mark{width:24px;height:24px;color:#2a2521}
-.tk-h .stub svg.bc{width:92px;height:40px}
-/* 電影海報 */
-.ps-v{position:relative;width:320px;aspect-ratio:1750/2481;border-radius:22px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.45)}
-.ps-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ps-v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 20%,transparent 45%,rgba(0,0,0,.95))}
-.ps-v .top{position:absolute;z-index:1;top:16px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.3em}
-.ps-v .bot{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
-.ps-v .ti{font-size:32px;margin:8px 0 6px;line-height:1.2}
-.ps-h{position:relative;width:620px;display:flex;gap:20px;align-items:center;padding:22px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);isolation:isolate}
-.ps-h .bg{position:absolute;inset:-30px;z-index:-2;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(28px) saturate(1.15)}
-.ps-h::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.5))}
-.ps-h img.cv{width:112px;aspect-ratio:1750/2481;flex:none}
-.ps-h .ti{font-size:27px;margin:6px 0 8px}
-.ps-h .nw{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:.3em;color:rgba(255,255,255,.85)}
-/* 圓形徽章 */
-.bd-v{position:relative;width:340px;height:340px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
-.bd-v svg.ring{position:absolute;inset:0}
-.bd-v .in{position:absolute;inset:62px;border-radius:50%;overflow:hidden;border:5px solid #fff}
-.bd-v .in img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.bd-v .vol{position:absolute;right:41px;bottom:105px;width:56px;height:56px;border-radius:50%;background:#fff;color:#d24b35;display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 0 0 4px #d24b35}
-.bd-h{display:flex;align-items:center;width:600px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
-.bd-h .disc{position:relative;width:150px;height:150px;flex:none;border-radius:50%;border:6px solid #fff;overflow:hidden;z-index:1;box-shadow:0 0 0 5px #d24b35}
-.bd-h .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.bd-h .rib{flex:1;margin-left:-30px;padding:14px 26px 14px 48px;background:#d24b35;border-radius:0 999px 999px 0;transform:rotate(-3deg)}
-.bd-h .rib b{display:block;font-size:24px;font-weight:900;letter-spacing:.08em}
-.bd-h .rib span{display:block;font-size:13px;color:rgba(255,255,255,.88)}
-.bd-h .v{position:absolute;left:112px;bottom:4px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;color:#d24b35;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 0 0 3px #d24b35}
-
-/* iPhone Duo：截圖外面用 CSS 畫機身 */
-.duo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
-@media (max-width:880px){.duo-grid{grid-template-columns:1fr}}
-.duo-stage{position:relative;max-width:660px;width:100%;margin:0 auto;aspect-ratio:1100/940}
-.duo-stage img{position:absolute;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
-.duo-stage .open{width:88%;right:0;top:0}
-.duo-stage .fold{width:40%;left:0;bottom:0}
-.duo-sec ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.duo-sec li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
-.duo-sec li::before{content:"";flex:none;width:7px;height:7px;margin-top:.7em;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
-.duo-row{display:flex;gap:clamp(14px,3vw,36px);justify-content:center;align-items:flex-end;margin-top:56px;flex-wrap:wrap}
-.duo-row figure{margin:0;text-align:center}
-.duo-row figure.p{width:min(250px,40vw)}
-.duo-row figure.l{width:min(470px,90vw)}
-.duo-row img{width:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
-.duo-row figcaption{margin-top:12px;font-size:.86rem;color:var(--sub)}
 
 /* 截圖輪播 */
 .gallery{display:flex;gap:10px;overflow-x:auto;padding:30px max(20px,env(safe-area-inset-left)) 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -395,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
     </div>
     <div class="stk">
       <div class="stage" id="stage" aria-live="polite">
-        <div class="fit" id="fit"></div>
+        <img class="st" id="stImg" alt="" decoding="async">
         <span class="hint">棋盤格是透明的部分</span>
       </div>
       <div>
@@ -518,83 +426,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
 </footer>
 
 <script>
-// 貼紙示範：一本書、四種樣式 × 直式／橫長條，和 App 的分享貼紙相同的設計
+// 貼紙示範：一本書、七種樣式 × 直式／橫長條。圖是 App 實際產生的貼紙（img/stickers/樣式-v|h.png）
 const B = {
   series: "安達與島村", vol: 1, author: "漫畫：柚原もけ　入間人間　角色原案：のん",
-  publisher: "台灣角川", pub: "2026/04/23", price: "NT$140", isbn: "9786264454278", added: "2026/11/17",
-  cover: "img/sticker-cover.webp"
+  publisher: "台灣角川", pub: "2026/04/23", price: "NT$140", isbn: "9786264454278", added: "2026/11/17"
 };
-const day = B.added.replaceAll("/", ".");
-const priceNum = B.price.replace(/\D/g, "");
-const mk = (c = "") => `<span class="mark ${c}"><svg><use href="#mk"/></svg></span>`;
-
-// EAN-13 條碼（照 ISBN 真的編出來）
-function ean13(code, h = 56) {
-  const L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
-  const G = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
-  const R = L.map(s => [...s].map(b => b === "0" ? "1" : "0").join(""));
-  const P = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
-  const d = [...code].map(Number), par = P[d[0]];
-  let bits = "101";
-  for (let i = 1; i <= 6; i++) bits += (par[i - 1] === "L" ? L : G)[d[i]];
-  bits += "01010";
-  for (let i = 7; i <= 12; i++) bits += R[d[i]];
-  bits += "101";
-  const guard = i => i < 3 || (i >= 45 && i < 50) || i >= 92;
-  let r = "";
-  [...bits].forEach((b, i) => { if (b === "1") r += `<rect x="${i}" y="0" width="1" height="${guard(i) ? h : h - 6}"/>`; });
-  return `<svg class="bc" viewBox="0 0 95 ${h}" preserveAspectRatio="none" fill="#2a2521" aria-hidden="true">${r}</svg>`;
-}
-
-// 圓形徽章的外圈文字（上半圈、下半圈都是正向）
-function ring() {
-  return `<svg class="ring" viewBox="0 0 340 340" aria-hidden="true">
-    <defs><path id="up" d="M 50 170 A 120 120 0 0 1 290 170"/><path id="dn" d="M 36 170 A 134 134 0 0 0 304 170"/></defs>
-    <circle cx="170" cy="170" r="166" fill="#d24b35"/><circle cx="170" cy="170" r="152" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 5" opacity=".6"/>
-    <text font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="22" fill="#fff" letter-spacing="5"><textPath href="#up" startOffset="50%" text-anchor="middle">NEW IN · 新書入手</textPath></text>
-    <text font-family="Noto Sans TC,sans-serif" font-weight="800" font-size="15" fill="#fff" letter-spacing="4"><textPath href="#dn" startOffset="50%" text-anchor="middle">KAMIMA · ${day}</textPath></text>
-    <text x="22" y="176" font-size="14" fill="#fff">★</text><text x="304" y="176" font-size="14" fill="#fff">★</text>
-  </svg>`;
-}
-
-const STYLES = {
-  card: { name: "書櫃卡片",
-    v: () => `<div class="st card-v"><img class="cv" src="${B.cover}" alt=""><div class="kick">新入手 · 第 ${B.vol} 集</div><div class="ti">${B.series}</div><div class="au">${B.author}</div><div class="foot">${mk()} KAMIMA</div></div>`,
-    h: () => `<div class="st card-h"><img class="cv" src="${B.cover}" alt=""><div class="tx"><div class="kick">新入手 · 第 ${B.vol} 集</div><div class="ti">${B.series}</div><div class="au">${B.author}</div></div>${mk()}</div>` },
-  receipt: { name: "收據票根",
-    v: () => `<div class="st rc-v"><div class="c">${mk()}<div class="h">KAMIMA BOOKSHELF</div><div class="d">${day}</div></div><hr>
-      <div class="row"><img src="${B.cover}" alt=""><div><b>${B.series}</b><span>第 ${B.vol} 集</span><span>${B.publisher}</span></div></div><hr>
-      <div class="ln"><span>數量 QTY</span><span>1</span></div><div class="ln t"><span>合計 TOTAL</span><span>NT$ ${priceNum}</span></div>
-      ${ean13(B.isbn)}<div class="num">${B.isbn}</div><div class="thx">＊ 謝謝光臨・下次再來 ＊</div></div>`,
-    h: () => `<div class="st tk-h"><div class="main"><img src="${B.cover}" alt=""><div style="min-width:0"><div class="adm">ADMIT ONE · 新書入手</div><div class="ti">${B.series}</div><div class="meta">第 ${B.vol} 集　${day}　NT$ ${priceNum}</div></div></div><div class="stub">${mk()}${ean13(B.isbn, 40)}<span>No. ${B.vol}</span></div></div>` },
-  poster: { name: "電影海報",
-    v: () => `<div class="st ps-v"><img src="${B.cover}" alt=""><div class="top">${mk()} NEW ARRIVAL</div><div class="bot"><span class="pill">第 ${B.vol} 集</span><div class="ti">${B.series}</div><div class="au">${B.author}　·　${day}</div></div></div>`,
-    h: () => `<div class="st ps-h"><img class="bg" src="${B.cover}" alt=""><img class="cv" src="${B.cover}" alt=""><div style="min-width:0"><div class="nw">${mk()} NEW ARRIVAL</div><div class="ti">${B.series}</div><span class="pill">第 ${B.vol} 集</span></div></div>` },
-  badge: { name: "圓形徽章",
-    v: () => `<div class="st bd-v">${ring()}<div class="in"><img src="${B.cover}" alt=""></div><div class="vol">${B.vol}</div></div>`,
-    h: () => `<div class="st bd-h" style="position:relative"><div class="disc"><img src="${B.cover}" alt=""></div><div class="v">${B.vol}</div><div class="rib"><b>NEW IN · 新書入手</b><span>${B.series}　第 ${B.vol} 集</span></div></div>` },
-};
-
+const STYLES = [["card", "書櫃卡片"], ["receipt", "收據票根"], ["poster", "電影海報"], ["badge", "圓形徽章"],
+                ["polaroid", "拍立得"], ["bookmark", "書籤"], ["postage", "郵票"]];
 let cur = "card", ori = "v";
-const fit = document.getElementById("fit"), stage = document.getElementById("stage");
+const stImg = document.getElementById("stImg");
 
-function scale() {
-  const el = fit.firstElementChild; if (!el) return;
-  const w = el.offsetWidth, h = el.offsetHeight;
-  const s = Math.min((stage.clientWidth - 48) / w, (stage.clientHeight - 64) / h, 1.25);
-  fit.style.transform = `translate(-50%, -50%) scale(${s})`;
-}
 function render() {
-  fit.innerHTML = STYLES[cur][ori]();
-  fit.firstElementChild.classList.add("pop");
-  fit.querySelectorAll("img").forEach(i => i.complete || i.addEventListener("load", scale, { once: true }));
-  scale();
+  const name = STYLES.find(s => s[0] === cur)[1];
+  stImg.classList.remove("pop");
+  stImg.onload = () => { void stImg.offsetWidth; stImg.classList.add("pop"); };
+  stImg.src = `img/stickers/${cur}-${ori}.png`;
+  stImg.alt = `${name}貼紙（${ori === "v" ? "直式" : "橫長條"}）`;
 }
 
 const chips = document.getElementById("styles");
-Object.entries(STYLES).forEach(([k, s]) => {
+STYLES.forEach(([k, n]) => {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "chip"; b.textContent = s.name; b.dataset.k = k;
+  b.type = "button"; b.className = "chip"; b.textContent = n; b.dataset.k = k;
   b.setAttribute("aria-pressed", k === cur);
   b.onclick = () => { cur = k; chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === k)); render(); };
   chips.append(b);
@@ -610,7 +463,6 @@ document.getElementById("meta").innerHTML = [
   ["出版日期", B.pub], ["定價", B.price], ["ISBN", B.isbn], ["加入日期", B.added],
 ].map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ""}>${v}</dd>`).join("");
 
-new ResizeObserver(scale).observe(stage);
 render();
 
 // 浮水印 KAMIMA：用 canvas 畫空心字，依字母實際外框計算位置。
