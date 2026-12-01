@@ -144,7 +144,7 @@ section{padding:84px 0}
   background:repeating-conic-gradient(var(--chk1) 0 25%,var(--chk2) 0 50%) 0 0/28px 28px;display:grid;place-items:center}
 @media (max-width:560px){.stage{height:440px}}
 .stage .hint{position:absolute;left:16px;bottom:12px;font-size:.78rem;color:var(--sub)}
-.stage img.st{display:block;max-width:calc(100% - 48px);max-height:calc(100% - 72px);object-fit:contain}
+.stage img.st{position:absolute;inset:24px 24px 48px;margin:auto;max-width:calc(100% - 48px);max-height:calc(100% - 72px);object-fit:contain}
 .pop{animation:pop .42s cubic-bezier(.2,.9,.25,1.15)}
 @keyframes pop{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
