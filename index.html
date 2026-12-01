@@ -162,6 +162,23 @@ section{padding:84px 0}
 .dl dd.ser{color:var(--acc);font-weight:700}
 .panel + .panel{margin-top:14px}
 
+/* iPhone Duo：圖檔已含機身外框；展開的大圖在右上、摺起的疊在左下 */
+.duo-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+@media (max-width:880px){.duo-grid{grid-template-columns:1fr}}
+.duo-stage{position:relative;max-width:660px;width:100%;margin:0 auto;aspect-ratio:1100/940}
+.duo-stage img{position:absolute;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.duo-stage .open{width:88%;right:0;top:0}
+.duo-stage .fold{width:40%;left:0;bottom:0}
+.duo-sec ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.duo-sec li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+.duo-sec li::before{content:"";flex:none;width:7px;height:7px;margin-top:.7em;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.duo-row{display:flex;gap:clamp(14px,3vw,36px);justify-content:center;align-items:flex-end;margin-top:56px;flex-wrap:wrap}
+.duo-row figure{margin:0;text-align:center}
+.duo-row figure.p{width:min(250px,40vw)}
+.duo-row figure.l{width:min(470px,90vw)}
+.duo-row img{width:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+.duo-row figcaption{margin-top:12px;font-size:.86rem;color:var(--sub)}
+
 /* 截圖輪播 */
 .gallery{display:flex;gap:10px;overflow-x:auto;padding:30px max(20px,env(safe-area-inset-left)) 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
